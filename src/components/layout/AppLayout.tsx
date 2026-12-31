@@ -3,9 +3,12 @@ import { Outlet } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Menu, X } from 'lucide-react';
 import { GlobalSearch } from './GlobalSearch';
+import { Adsterra160x300, Adsterra160x600, AdsterraSmartlink, useMediaQuery } from '../ads/AdsterraAds';
 
 export function AppLayout() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const isDesktopMd = useMediaQuery('(min-width: 768px)');
+    const isWideXl = useMediaQuery('(min-width: 1280px)');
 
     return (
         <div className="flex h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans">
@@ -87,11 +90,30 @@ export function AppLayout() {
                 </header>
 
 
-                <main className="flex-1 overflow-y-auto p-4 md:p-8">
-                    <div className="mx-auto max-w-7xl">
-                        <Outlet />
-                    </div>
-                </main>
+                <div className="flex flex-1 min-h-0 overflow-hidden">
+                    <main className="flex-1 overflow-y-auto p-4 md:p-8">
+                        <div className="mx-auto max-w-7xl flex flex-col min-h-full">
+                            <div className="flex-1">
+                                <Outlet />
+                            </div>
+                            <footer className="mt-10 pt-6 pb-2 border-t border-gray-200 dark:border-gray-800 flex flex-col items-center gap-6">
+                                {!isDesktopMd && <Adsterra160x300 />}
+                                <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500 dark:text-gray-400">
+                                    <span>© {new Date().getFullYear()} Content X AI</span>
+                                    <AdsterraSmartlink variant="footer" />
+                                </div>
+                            </footer>
+                        </div>
+                    </main>
+
+                    {isWideXl && (
+                        <div className="hidden xl:flex w-[184px] flex-shrink-0 flex-col items-center overflow-y-auto border-l border-gray-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/60 py-6 px-3">
+                            <div className="sticky top-0">
+                                <Adsterra160x600 />
+                            </div>
+                        </div>
+                    )}
+                </div>
             </div>
         </div>
     );

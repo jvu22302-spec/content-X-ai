@@ -12,8 +12,10 @@ import {
     FolderKanban, 
     Settings 
 } from 'lucide-react';
+import { Adsterra160x300, useMediaQuery } from '../ads/AdsterraAds';
 
 export function Sidebar() {
+    const isDesktopMd = useMediaQuery('(min-width: 768px)');
     const navItems = [
         { label: 'Dashboard', path: '/', icon: LayoutDashboard },
         { label: 'SEO Generator', path: '/seo', icon: Search },
@@ -60,6 +62,11 @@ export function Sidebar() {
                         {item.label}
                     </NavLink>
                 ))}
+                {isDesktopMd && (
+                    <div className="mt-6 pt-4 pb-2 border-t border-gray-200 dark:border-gray-800 flex justify-center">
+                        <Adsterra160x300 />
+                    </div>
+                )}
             </nav>
         </aside>
     );

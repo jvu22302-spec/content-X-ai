@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/Card';
 import { loadFromLocalStorage } from '../storage/local';
 import { Search, FileText, Video, Share2, Hash, Package, FileEdit } from 'lucide-react';
+import { AdsterraSmartlink } from '../components/ads/AdsterraAds';
 
 import { useTitle } from '../hooks/useTitle';
 export function Dashboard() {
@@ -127,6 +128,8 @@ export function Dashboard() {
                             )}
                         </CardContent>
                     </Card>
+
+                    <AdsterraSmartlink variant="card" />
                 </div>
             </div>
         </div>
